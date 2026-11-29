@@ -1,10 +1,10 @@
 {
   "name": "w-converws-client-webworker",
-  "version": "1.0.92",
+  "version": "1.0.93",
   "main": "dist/w-converws-client-webworker.umd.js",
   "dependencies": {
-    "w-converws": "^1.0.96",
-    "wsemi": "^1.9.85"
+    "w-converws": "^1.0.97",
+    "wsemi": "^1.9.86"
   },
   "devDependencies": {
     "promise-polyfill": "^8.3.0",
