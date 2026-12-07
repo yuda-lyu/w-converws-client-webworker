@@ -1,15 +1,16 @@
 {
   "name": "w-converws-client-webworker",
-  "version": "1.0.104",
+  "version": "1.0.105",
+  "description": "以Web Worker執行w-converws用戶端之瀏覽器端套件",
   "main": "dist/w-converws-client-webworker.umd.js",
   "dependencies": {
-    "w-converws": "^1.0.109",
-    "wsemi": "^1.9.106"
+    "w-converws": "^1.0.110",
+    "wsemi": "^1.9.107"
   },
   "devDependencies": {
     "promise-polyfill": "^8.3.0",
     "terser": "^5.51.4",
-    "w-package-tools": "^1.1.36"
+    "w-package-tools": "^1.1.37"
   },
   "scripts": {
     "test": "mocha --parallel \"test/*.test.mjs\" --timeout 180000",
@@ -26,7 +27,10 @@
     "webworker",
     "websocket",
     "w-converws",
-    "browser"
+    "browser",
+    "web worker",
+    "背景執行緒",
+    "即時通訊"
   ],
   "author": "yuda-lyu(semisphere)",
   "license": "MIT"

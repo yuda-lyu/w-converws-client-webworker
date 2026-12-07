@@ -8,8 +8,23 @@ A webworker wrapper for client of w-converws in browser. It is an enhanced packa
 [![npm download](https://img.shields.io/npm/dm/w-converws-client-webworker.svg)](https://npmjs.org/package/w-converws-client-webworker) 
 [![jsdelivr download](https://img.shields.io/jsdelivr/npm/hm/w-converws-client-webworker.svg)](https://www.jsdelivr.com/package/npm/w-converws-client-webworker)
 
-## Documentation
-To view documentation or get support, visit [docs](https://yuda-lyu.github.io/w-converws-client-webworker/WConverwsClientWebworker.html).
+## 定位
+以Web Worker執行w-converws用戶端之瀏覽器端套件
+
+## 何時用 / 不適用
+- 適用:瀏覽器端要把WebSocket通訊與資料封裝移到Web Worker執行,不在主執行緒做
+- 適用:伺服端使用`w-converws`之`w-converws-server`
+- 不適用:Node.js端,或不需要Web Worker之瀏覽器端,請用`w-converws`之`w-converws-client`
+- 不適用:本套件不含伺服端;socket.io之前後端請用`w-conversi`
+
+## API 一覽
+<!-- wpt:api:start files=webcaller.mjs -->
+
+| 名稱 | 參數 | 說明 |
+| --- | --- | --- |
+| WConverwsClientWebworker | opt, [opt.url], [opt.token], [opt.strSplitLength] | 於瀏覽器(Browser)通過Web Worker建立WebSocket使用者端物件 |
+
+<!-- wpt:api:end -->
 
 ## Installation
 
@@ -99,3 +114,27 @@ The data has the same shape as `w-converws-client` (the version not running in a
 | other values that cannot be cloned, or nesting deeper than 10 levels | `String(value)` |
 
 Data that can be cloned (a string, JSON data, or an `Error` in browsers that can clone it) is not converted and is passed as is. Therefore the original `Event` object (with `target`) is not available to the caller. If even the summary cannot be sent (for example the channel is closed), the message is dropped and the worker does not crash. When the worker receives a message of an unknown `type`, the data of `error` is the string `'type error: <type>'`. Data of `broadcast`, `deliver` and the result of `execute` comes from JSON of the server, so it is cloneable and passed as is.
+
+## 用法
+
+瀏覽器範例,取自`web.html`之精簡(伺服端見上方`w-converws-server`之範例連結):
+
+```alias
+<script src="https://yuda-lyu.github.io/w-converws-client-webworker/dist/w-converws-client-webworker.umd.js"></script>
+<script>
+    let WConverwsClientWebworker = window['w-converws-client-webworker']
+    let wo = new WConverwsClientWebworker({ url: 'ws://localhost:8080', token: '*' })
+    wo.on('openOnce', function() {
+        wo.execute('add', { p1: 1, p2: 2 })
+            .then(function(r) {
+                console.log('add=', r)
+            })
+    })
+    wo.on('error', function(err) {
+        console.log('error=', err)
+    })
+</script>
+```
+
+## Documentation
+To view documentation or get support, visit [docs](https://yuda-lyu.github.io/w-converws-client-webworker/WConverwsClientWebworker.html).
