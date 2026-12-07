@@ -1,15 +1,15 @@
 {
   "name": "w-converws-client-webworker",
-  "version": "1.0.103",
+  "version": "1.0.104",
   "main": "dist/w-converws-client-webworker.umd.js",
   "dependencies": {
-    "w-converws": "^1.0.108",
-    "wsemi": "^1.9.104"
+    "w-converws": "^1.0.109",
+    "wsemi": "^1.9.106"
   },
   "devDependencies": {
     "promise-polyfill": "^8.3.0",
     "terser": "^5.51.4",
-    "w-package-tools": "^1.1.35"
+    "w-package-tools": "^1.1.36"
   },
   "scripts": {
     "test": "mocha --parallel \"test/*.test.mjs\" --timeout 180000",
